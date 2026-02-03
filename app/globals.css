@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: 10, 10, 15;
+    --accent: 0, 255, 255;
+}
+
+body {
+    color: rgb(var(--accent));
+    background: rgb(var(--background));
+    overflow: hidden;
+    /* App-like feel */
+    font-family: var(--font-inter), sans-serif;
+}
+
+@layer utilities {
+    .text-glow {
+        text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    .box-glow {
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.4);
+}
+
+/* Electron Window Dragging */
+.app-drag-region {
+    -webkit-app-region: drag;
+}
+
+.no-drag {
+    -webkit-app-region: no-drag;
+}

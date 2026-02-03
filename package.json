@@ -1,0 +1,46 @@
+{
+    "name": "buddy-voice-assistant",
+    "version": "1.0.0",
+    "description": "B.U.D.D.Y. - Brainy Utility for Dictation & Data Yield",
+    "private": true,
+    "main": "electron/dist/main.js",
+    "scripts": {
+        "dev": "NODE_ENV=development next dev -p 3000",
+        "build": "NODE_ENV=production next build",
+        "start": "NODE_ENV=production next start",
+        "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && tsc -p electron/tsconfig.json && electron .\"",
+        "electron:build": "NODE_ENV=production next build && tsc -p electron/tsconfig.json && electron-builder"
+    },
+    "dependencies": {
+        "@lancedb/lancedb": "^0.23.0",
+        "clsx": "^2.1.0",
+        "framer-motion": "^11.0.3",
+        "lucide-react": "^0.323.0",
+        "next": "^14.2.35",
+        "openai": "^6.17.0",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-markdown": "^10.1.0",
+        "tailwind-merge": "^2.2.1",
+        "uuid": "^13.0.0",
+        "zustand": "^4.5.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/typography": "^0.5.19",
+        "@types/node": "20.19.30",
+        "@types/react": "^18",
+        "@types/react-dom": "^18",
+        "@types/uuid": "^10.0.0",
+        "autoprefixer": "^10.4.24",
+        "concurrently": "^8.2.2",
+        "electron": "^28.2.0",
+        "electron-builder": "^24.9.1",
+        "eslint": "^8",
+        "eslint-config-next": "14.1.0",
+        "ignore-loader": "^0.1.2",
+        "postcss": "^8.5.6",
+        "tailwindcss": "^3.4.19",
+        "typescript": "5.9.3",
+        "wait-on": "^7.2.0"
+    }
+}
